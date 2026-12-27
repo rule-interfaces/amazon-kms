@@ -1,0 +1,9 @@
+{
+  "namespace": "Amazon.KMS",
+  "module": "Amazon KMS",
+  "types": {
+    "XksKeyConfigurationType": "XksKeyConfiguration",
+    "XksProxyAuthenticationCredentialType": "XksProxyAuthenticationCredential",
+    "XksProxyConfigurationType": "XksProxyConfiguration"
+  }
+}
