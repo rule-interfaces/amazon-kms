@@ -32,5 +32,13 @@
                 Benchmark.consume(response)
             }
         }
+
+        @Test
+        func `Addresses of a region`() {
+            Self.record("Amazon.KMS.origin(region:)", expected: 3) { Benchmark.consume(Amazon.KMS.origin()) }
+            Self.record("Amazon.KMS.dualStackOrigin(region:)", expected: 2) { Benchmark.consume(Amazon.KMS.dualStackOrigin()) }
+            Self.record("Amazon.KMS.fipsOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.KMS.fipsOrigin()) }
+            Self.record("Amazon.KMS.fipsDualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.KMS.fipsDualStackOrigin()) }
+        }
     }
 #endif
