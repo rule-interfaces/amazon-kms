@@ -16,20 +16,16 @@ extension `Amazon.KMS.API Tests` {
     func `each request and reply of the model is read and written as Amazon states it`(example: Example) async throws {
         // SAFETY: a Mutex, not an actor: it guards one short write and one read of these bytes, none across an await; no atomic holds them.
         let sent = Mutex<[Byte]>([])
-        var reply: [UInt8] = []
-        if let output = example.output { try JSON.coder.serialize(output, into: &reply) }
-        let answered = reply.map(Byte.init(bitPattern:))
+        let answered: [Byte] = if let output = example.output { try JSON.coder.serialize(output) } else { [] }
         let kms = Amazon.KMS.API(sending: { (request: HTTP.Router.Request) async throws(Never) -> HTTP.Router.Response in
             sent.withLock { $0 = request.content ?? [] }
             return HTTP.Router.Response(status: .ok, headers: [], content: answered)
         })
-        var input: [UInt8] = []
-        try JSON.coder.serialize(example.input, into: &input)
         var asked = try Amazon.KMS.API.router.request(for: .listKeys(.init()))
         let target = HTTP.Field.Name(unchecked: "X-Amz-Target")
         asked.headers.remove(target)
         asked.headers.append(HTTP.Field(name: target, value: .init(unchecked: "TrentService.\(example.operation)")))
-        asked.content = input.map(Byte.init(bitPattern:))
+        asked.content = try JSON.coder.serialize(example.input)
 
         let answer = await HTTP.answer(asked, with: kms)
 
