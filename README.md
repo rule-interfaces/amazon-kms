@@ -39,6 +39,14 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+`swift run --traits Generator "Amazon KMS Generator" generate` writes the description and the code again, and `coverage` in the place of `generate` lists what is missing.
+
+`Amazon.KMS.client(credential:region:now:over:)` signs each call.
+
+A type that holds a plaintext, a shared secret, a key store password or a proxy credential prints `hidden` in its place, and a failure holds no part of a reply it could not read. The value itself, once taken out, prints as any value: do not log `plaintext`.
+
 ## Products
 
 - `Amazon KMS` (library)
@@ -337,9 +345,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Notice
 
 `Tests/Fixtures/smithy.json` is Amazon's own model of the service, copied unchanged from [aws/api-models-aws](https://github.com/aws/api-models-aws/blob/main/models/kms/service/2014-11-01/kms-2014-11-01.json). The [weekly update](.github/workflows/update.yml) copies it again. It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`, with Amazon's notice in `Tests/Fixtures/NOTICE`; so does `Tests/Fixtures/openapi.json`, which [amazon-smithy](https://github.com/rule-codes/amazon-smithy) makes from it. The licences of this package cover only what we add. This package is independent of Amazon, which neither makes nor endorses it.
-
-`swift run --traits Generator "Amazon KMS Generator" generate` writes the description and the code again, and `coverage` in the place of `generate` lists what is missing.
-
-`Amazon.KMS.client(credential:region:now:over:)` signs each call.
-
-A type that holds a plaintext, a shared secret, a key store password or a proxy credential prints `hidden` in its place, and a failure holds no part of a reply it could not read. The value itself, once taken out, prints as any value: do not log `plaintext`.
